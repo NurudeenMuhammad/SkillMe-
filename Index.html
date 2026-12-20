@@ -1,1 +1,315 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d1c">
+    <meta name="description" content="TaskFlow — a focused workspace for planning and completing tasks.">
+
+    <title>TaskFlow | Productivity Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Newstyle.css">
+    <script src="Newscript.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <span>TaskFlow</span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-view="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-view="tasks">
+                <span>☑</span> My Tasks
+            </a>
+
+            <a href="#" class="nav-link" data-view="calendar">
+                <span>▣</span> Calendar
+            </a>
+
+            <a href="#" class="nav-link" data-view="settings">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-card">
+                <div class="profile-avatar">M</div>
+                <div>
+                    <h4>Muhammad</h4>
+                    <p>Workspace Member</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="mobile-menu-btn" type="button">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Workspace / <span id="breadcrumbCurrent">Dashboard</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span id="todayLabel"></span>
+                <div class="topbar-avatar">M</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD VIEW -->
+        <section class="dashboard-view">
+
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-subtitle">YOUR PRODUCTIVITY SPACE</p>
+                    <h1>Welcome back, Muhammad 👋</h1>
+                    <p class="welcome-description">
+                        Stay focused, manage your priorities, and make progress today.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <span>Tasks in your workspace</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>In Progress</p>
+                    <h2 id="inProgress">0</h2>
+                    <span>Currently being worked on</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completed">0</h2>
+                    <span>Successfully completed</span>
+                </article>
+
+            </section>
+
+
+            <!-- TASK CREATION -->
+            <section class="task-creation">
+
+                <div>
+                    <h2>Create a New Task</h2>
+                    <p>Add something important to your workspace.</p>
+                </div>
+
+                <button id="openTaskModalBtn" type="button">
+                    + Add New Task
+                </button>
+
+            </section>
+
+
+            <!-- BOARD TOOLBAR -->
+            <section class="board-toolbar">
+
+                <div>
+                    <h2>My Workspace Board</h2>
+                    <p>Organize your work and track your progress.</p>
+                </div>
+
+                <div class="board-actions">
+
+                    <input
+                        type="search"
+                        id="taskSearch"
+                        placeholder="Search tasks..."
+                        aria-label="Search tasks"
+                    >
+
+                    <select id="priorityFilter" aria-label="Filter by priority">
+                        <option value="all">All Priorities</option>
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+
+                    <button id="importTasksBtn" type="button">
+                        Import Sample Tasks
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <div class="save-status">
+                <span id="saveStatus">All changes saved</span>
+            </div>
+
+
+            <!-- KANBAN BOARD -->
+            <section class="kanban-board" id="taskBoard">
+
+                <!-- TO DO -->
+                <div class="kanban-column">
+
+                    <div class="column-header">
+                        <h3>To Do</h3>
+                        <span id="todoCount">0</span>
+                    </div>
+
+                    <div class="task-list" id="todoList"></div>
+
+                </div>
+
+
+                <!-- IN PROGRESS -->
+                <div class="kanban-column">
+
+                    <div class="column-header">
+                        <h3>In Progress</h3>
+                        <span id="columnProgressCount">0</span>
+                    </div>
+
+                    <div class="task-list" id="progressList"></div>
+
+                </div>
+
+
+                <!-- COMPLETED -->
+                <div class="kanban-column">
+
+                    <div class="column-header">
+                        <h3>Completed</h3>
+                        <span id="columnDoneCount">0</span>
+                    </div>
+
+                    <div class="task-list" id="doneList"></div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- CALENDAR VIEW -->
+        <section id="calendarView" class="simple-view" hidden>
+            <h1>Calendar</h1>
+            <p>Your calendar workspace.</p>
+            <button id="calendarAddBtn" type="button">+ Add Task</button>
+        </section>
+
+
+        <!-- SETTINGS VIEW -->
+        <section id="settingsView" class="simple-view" hidden>
+            <h1>Settings</h1>
+            <p>Manage your TaskFlow workspace.</p>
+
+            <div class="settings-actions">
+                <button id="exportTasksBtn" type="button">Export Tasks</button>
+                <button id="clearTasksBtn" type="button">Clear Board</button>
+            </div>
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- TASK MODAL -->
+<div class="modal-overlay" id="taskModal" hidden>
+
+    <div class="task-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Create Task</h2>
+                <p>Add a new task to your workspace.</p>
+            </div>
+
+            <button id="closeTaskModalBtn" type="button" aria-label="Close modal">
+                &times;
+            </button>
+        </div>
+
+
+        <form id="taskForm">
+
+            <label for="taskTitle">Task Title</label>
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter task title"
+                required
+            >
+
+            <label for="taskDescription">Description</label>
+            <textarea
+                id="taskDescription"
+                placeholder="Describe your task..."
+                rows="3"
+            ></textarea>
+
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <label for="taskStatus">Task Status</label>
+            <select id="taskStatus">
+                <option value="todo">To Do</option>
+                <option value="progress">In Progress</option>
+                <option value="done">Completed</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelTaskBtn">Cancel</button>
+                <button type="submit">Create Task</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST NOTIFICATIONS -->
+<div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+</body>
+</html>
