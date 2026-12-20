@@ -1,1 +1,1170 @@
+/* =========================================
+   TASKFLOW — PREMIUM DASHBOARD
+   Aurora + Abstract Gradient Waves
+========================================= */
 
+/* 1. ROOT VARIABLES */
+
+:root {
+    --bg-main: #090d1c;
+    --bg-sidebar: #0c1225;
+    --bg-card: #111a30;
+    --bg-card-light: #17223b;
+
+    --primary: #7965f5;
+    --primary-light: #a99aff;
+
+    --text-main: #f4f5ff;
+    --text-muted: #929bb5;
+
+    --high: #ff657e;
+    --medium: #f5a94f;
+    --low: #36c995;
+
+    --border: rgba(255, 255, 255, 0.08);
+
+    --shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+    --radius: 16px;
+}
+
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 75% 10%, rgba(121, 101, 245, 0.12), transparent 30%),
+        radial-gradient(circle at 15% 85%, rgba(54, 201, 149, 0.06), transparent 28%),
+        var(--bg-main);
+
+    color: var(--text-main);
+    font-family: "DM Sans", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 3. APP LAYOUT */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* 4. SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    min-height: 100vh;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(12, 18, 37, 0.96);
+    border-right: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 55px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(135deg, var(--primary), #b17aff);
+    border-radius: 12px;
+
+    color: white;
+    font-size: 23px;
+
+    box-shadow: 0 5px 20px rgba(121, 101, 245, 0.35);
+}
+
+.sidebar-label {
+    margin-bottom: 16px;
+
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 15px;
+
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 11px;
+    transition: 0.25s ease;
+}
+
+.nav-link span {
+    font-size: 19px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: linear-gradient(
+        100deg,
+        rgba(121, 101, 245, 0.25),
+        rgba(121, 101, 245, 0.06)
+    );
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--primary-light);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 10px;
+
+    border-top: 1px solid var(--border);
+}
+
+.profile-avatar,
+.topbar-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7965f5, #b17aff);
+
+    color: white;
+    font-weight: 700;
+}
+
+.profile-card h4 {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.profile-card p {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* 5. MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 38px 40px;
+}
+
+.topbar {
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.breadcrumb {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.breadcrumb span {
+    color: white;
+    font-weight: 600;
+}
+
+.topbar-right {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.topbar-avatar {
+    width: 35px;
+    height: 35px;
+}
+
+.mobile-menu-btn {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: white;
+    font-size: 23px;
+}
+
+
+/* 6. WELCOME SECTION */
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 38px 0 28px;
+}
+
+.welcome-subtitle {
+    margin-bottom: 10px;
+
+    color: var(--primary-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome-section h1 {
+    margin-bottom: 9px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+}
+
+.welcome-description {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* 7. STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 23px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(23, 34, 59, 0.95),
+        rgba(17, 26, 48, 0.95)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    top: -50px;
+    right: -35px;
+
+    background: rgba(121, 101, 245, 0.12);
+    border-radius: 50%;
+    filter: blur(5px);
+}
+
+.stat-card p {
+    margin-bottom: 13px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    margin-bottom: 8px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.stat-card span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* 8. TASK CREATION */
+
+.task-creation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 32px;
+    padding: 20px 23px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(121, 101, 245, 0.16),
+        rgba(23, 34, 59, 0.85)
+    );
+
+    border: 1px solid rgba(121, 101, 245, 0.22);
+    border-radius: var(--radius);
+}
+
+.task-creation h2 {
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.task-creation p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.task-creation button,
+.board-actions button,
+.settings-actions button,
+.simple-view button {
+    padding: 11px 17px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, var(--primary), #9b76ff);
+
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.task-creation button:hover,
+.board-actions button:hover,
+.settings-actions button:hover,
+.simple-view button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(121, 101, 245, 0.25);
+}
+
+
+/* 9. BOARD TOOLBAR */
+
+.board-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-bottom: 13px;
+}
+
+.board-toolbar h2 {
+    margin-bottom: 6px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 19px;
+}
+
+.board-toolbar p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.board-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.board-actions input,
+.board-actions select {
+    min-width: 135px;
+    padding: 10px 12px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: white;
+    font-size: 11px;
+}
+
+.board-actions input::placeholder {
+    color: var(--text-muted);
+}
+
+.board-actions select option {
+    background: var(--bg-card);
+}
+
+.board-actions button {
+    padding: 10px 13px;
+    font-size: 11px;
+}
+
+.save-status {
+    min-height: 25px;
+    margin-bottom: 14px;
+
+    text-align: right;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+
+/* 10. KANBAN BOARD */
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+
+    align-items: start;
+}
+
+.kanban-column {
+    min-width: 0;
+    min-height: 250px;
+
+    padding: 15px;
+
+    background: rgba(17, 26, 48, 0.72);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.column-header h3 {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.column-header span {
+    min-width: 25px;
+    padding: 5px 8px;
+
+    background: rgba(121, 101, 245, 0.16);
+    border-radius: 7px;
+
+    color: var(--primary-light);
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+
+/* 11. TASK CARDS */
+
+.task-card {
+    padding: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #17223b,
+        #111a30
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+
+    transition: 0.25s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(169, 154, 255, 0.35);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.task-card h4 {
+    margin-bottom: 9px;
+
+    color: var(--text-main);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.task-description {
+    margin-bottom: 13px;
+
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.priority-badge {
+    display: inline-block;
+
+    margin-bottom: 12px;
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.priority-high {
+    background: rgba(255, 101, 126, 0.13);
+    color: var(--high);
+}
+
+.priority-medium {
+    background: rgba(245, 169, 79, 0.13);
+    color: var(--medium);
+}
+
+.priority-low {
+    background: rgba(54, 201, 149, 0.13);
+    color: var(--low);
+}
+
+.task-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding-top: 11px;
+
+    border-top: 1px solid var(--border);
+}
+
+.task-date {
+    color: var(--text-muted);
+    font-size: 9px;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.task-action {
+    padding: 6px 8px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    color: var(--text-muted);
+    font-size: 10px;
+
+    transition: 0.2s ease;
+}
+
+.task-action:hover {
+    color: white;
+    background: rgba(121, 101, 245, 0.25);
+}
+
+.empty-state {
+    padding: 20px 10px;
+
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* 12. MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(7px);
+}
+
+.task-modal {
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 25px;
+
+    background: #111a30;
+    border: 1px solid rgba(169, 154, 255, 0.2);
+    border-radius: 17px;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 24px;
+}
+
+.modal-header h2 {
+    margin-bottom: 6px;
+    font-family: "Manrope", sans-serif;
+    font-size: 20px;
+}
+
+.modal-header p {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.modal-header button {
+    width: 30px;
+    height: 30px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: none;
+    border-radius: 8px;
+
+    color: white;
+    font-size: 20px;
+}
+
+#taskForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#taskForm label {
+    margin-top: 7px;
+
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#taskForm input,
+#taskForm textarea,
+#taskForm select {
+    width: 100%;
+    padding: 12px;
+
+    background: #0c1225;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: white;
+    font-size: 12px;
+}
+
+#taskForm textarea {
+    resize: vertical;
+}
+
+#taskForm select option {
+    background: #111a30;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 17px;
+}
+
+.modal-actions button {
+    padding: 11px 16px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#cancelTaskBtn {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.modal-actions button[type="submit"] {
+    background: linear-gradient(135deg, var(--primary), #9b76ff);
+    color: white;
+}
+
+
+/* 13. TOAST NOTIFICATIONS */
+
+.toast-region {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    max-width: 320px;
+    padding: 13px 17px;
+
+    background: #17223b;
+    border: 1px solid rgba(169, 154, 255, 0.25);
+    border-radius: 10px;
+
+    color: white;
+    font-size: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* 14. SIMPLE VIEWS */
+
+.simple-view {
+    padding: 40px 0;
+}
+
+.simple-view h1 {
+    margin-bottom: 10px;
+    font-family: "Manrope", sans-serif;
+}
+
+.simple-view p {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+    .main-content {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .kanban-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kanban-column:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        z-index: 1500;
+
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 0 17px 30px;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .topbar {
+        min-height: 68px;
+    }
+
+    .welcome-section {
+        margin-top: 28px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .task-creation {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .board-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .board-actions {
+        width: 100%;
+    }
+
+    .board-actions input,
+    .board-actions select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .board-actions button {
+        width: 100%;
+    }
+
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-column:last-child {
+        grid-column: auto;
+    }
+}
+
+
+@media (max-width: 420px) {
+    .welcome-section h1 {
+        font-size: 21px;
+    }
+
+    .topbar-right {
+        gap: 8px;
+        font-size: 10px;
+    }
+
+    .board-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .board-actions input,
+    .board-actions select,
+    .board-actions button {
+        width: 100%;
+    }
+
+    .task-modal {
+        padding: 19px;
+    }
+}
+
+/* =========================================
+    ORIGINAL TASK CARD APPEARANCE
+========================================= */
+
+:root {
+    --bg-card: #ffffff;
+}
+
+/* Original white task cards */
+
+.task-card {
+    background: #ffffff;
+    color: #20283b;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(0, 0, 0, 0.035);
+    transition: 0.25s ease;
+}
+
+/* Original hover effect */
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.15);
+}
+
+/*  the original coloured priority borders */
+
+.task-card.priority-high {
+    border-left: 4px solid #ff657e;
+}
+
+.task-card.priority-medium {
+    border-left: 4px solid #f5a94f;
+}
+
+.task-card.priority-low {
+    border-left: 4px solid #36c995;
+}
+
+/* Original task text colours */
+
+.task-card h4 {
+    color: #20283b;
+}
+
+.task-card .task-description {
+    color: #697386;
+}
+
+.task-card .task-date {
+    color: #697386;
+}
+
+.task-card .task-card-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/*  coloured glow when a card is selected */
+
+.task-card.is-selected.priority-high {
+    box-shadow:
+        0 0 0 2px rgba(255, 101, 126, 0.8),
+        0 0 12px rgba(255, 101, 126, 0.65),
+        0 0 28px rgba(255, 65, 95, 0.55),
+        0 0 45px rgba(255, 65, 95, 0.3);
+}
+
+.task-card.is-selected.priority-medium {
+    box-shadow:
+        0 0 0 2px rgba(245, 169, 79, 0.8),
+        0 0 12px rgba(245, 169, 79, 0.65),
+        0 0 28px rgba(245, 169, 79, 0.45),
+        0 0 45px rgba(245, 169, 79, 0.25);
+}
+
+.task-card.is-selected.priority-low {
+    box-shadow:
+        0 0 0 2px rgba(54, 201, 149, 0.8),
+        0 0 12px rgba(54, 201, 149, 0.65),
+        0 0 28px rgba(54, 201, 149, 0.45),
+        0 0 45px rgba(54, 201, 149, 0.25);
+}
+
+/* Keep the priority badge readable on white cards */
+
+.task-card .priority-badge {
+    border-radius: 20px;
+}
+
+/* Dark text and clear action buttons */
+
+.task-card .task-action {
+    background: #f0efff;
+    border: 1px solid rgba(121, 101, 245, 0.15);
+    color: #6552d9;
+}
+
+.task-card .task-action:hover {
+    background: #7965f5;
+    color: #ffffff;
+}
+
+/* ORIGINAL PRIORITY LABEL COLOURS */
+
+.task-card .priority-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* HIGH PRIORITY */
+
+.task-card .priority-badge.priority-high {
+    background: rgba(255, 101, 126, 0.16);
+    color: #e94362;
+    border: 1px solid rgba(255, 101, 126, 0.35);
+}
+
+/* MEDIUM PRIORITY */
+
+.task-card .priority-badge.priority-medium {
+    background: rgba(245, 169, 79, 0.18);
+    color: #b96b0b;
+    border: 1px solid rgba(245, 169, 79, 0.4);
+}
+
+/* LOW PRIORITY */
+
+.task-card .priority-badge.priority-low {
+    background: rgba(54, 201, 149, 0.17);
+    color: #13865e;
+    border: 1px solid rgba(54, 201, 149, 0.4);
+}
+/*  FILTER DROPDOWN */
+
+#priorityFilter {
+    background-color: #111a30 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(169, 154, 255, 0.3) !important;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 44px;
+    color-scheme: dark;
+}
+
+#priorityFilter option {
+    background-color: #111a30 !important;
+    color: #ffffff !important;
+}
+
+/* Search field should match the dark toolbar */
+
+#taskSearch {
+    background-color: #111a30 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(169, 154, 255, 0.3) !important;
+}
+
+#taskSearch::placeholder {
+    color: #929bb5;
+}
+
+
+/* =========================================
+   TASKFLOW — SIMPLE COLOURED COLUMN BORDERS
+========================================= */
+
+.kanban-column {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: none;
+    transition: border-color 0.25s ease;
+}
+
+/* TO DO — PURPLE */
+.kanban-column:nth-child(1) {
+    border-color: #9a82ff;
+}
+
+/* IN PROGRESS — ORANGE */
+.kanban-column:nth-child(2) {
+    border-color: #ffb45f;
+}
+
+/* COMPLETED — GREEN */
+.kanban-column:nth-child(3) {
+    border-color: #42d6a0;
+}
+
+/* Remove decorative top lines and hover glow */
+.kanban-column::before {
+    display: none;
+}
+
+.kanban-column:hover {
+    box-shadow: none;
+}
