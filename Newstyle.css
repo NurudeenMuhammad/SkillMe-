@@ -1,3 +1,4 @@
+
 /* =========================================
    TASKFLOW — PREMIUM DASHBOARD
    Aurora + Abstract Gradient Waves
@@ -1167,4 +1168,223 @@ a:focus-visible {
 
 .kanban-column:hover {
     box-shadow: none;
+}
+
+/* =====================================
+   WEEK 4 — DRAG AND DROP STYLING
+===================================== */
+
+/* Card being dragged */
+.task-card.dragging {
+    opacity: 0.45;
+    transform: scale(0.97);
+    cursor: grabbing;
+}
+
+/* Column receiving a dragged card */
+.kanban-column.drag-over {
+    border-width: 2px;
+    background: rgba(121, 101, 245, 0.08);
+    box-shadow: 0 0 18px rgba(121, 101, 245, 0.15);
+    transition: background 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Keyboard focus visibility */
+.task-card button:focus-visible,
+.nav-link:focus-visible {
+    outline: 3px solid #a99aff;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   WEEK 4 — MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* Give the main content more usable space */
+    .main-content {
+        padding: 16px;
+        min-width: 0;
+    }
+
+    /* Stack Kanban columns vertically */
+    .kanban-board {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .kanban-column {
+        width: 100%;
+        min-width: 0;
+        min-height: 180px;
+    }
+
+    /* Allow toolbar controls to wrap */
+    .board-toolbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Make search easier to use */
+    .board-toolbar input {
+        max-width: 100%;
+    }
+
+    /* Prevent task cards from overflowing */
+    .task-card {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+}
+/* WEEK 4 — DEADLINE INDICATORS */
+
+.deadline-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.deadline-overdue {
+    color: #d93650;
+    background: #ffe5e9;
+}
+
+.deadline-due-today {
+    color: #a96308;
+    background: #fff0d5;
+}
+
+.deadline-upcoming {
+    color: #287a5a;
+    background: #e1f6eb;
+}
+/* =================================
+   PREMIUM WORKSPACE PROGRESS
+================================= */
+
+.completion-overview {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    margin: 25px 0;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(121, 101, 245, 0.13),
+            rgba(17, 26, 48, 0.96) 55%,
+            rgba(169, 154, 255, 0.07)
+        );
+
+    border: 1px solid rgba(169, 154, 255, 0.18);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* HEADER */
+
+.completion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.completion-header h2 {
+    color: #f4f5ff;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+}
+
+.completion-header p {
+    color: #929bb5;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* PERCENTAGE */
+
+#completionPercent {
+    color: #b5a8ff;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 20px rgba(121, 101, 245, 0.35);
+}
+
+/* PROGRESS TRACK */
+
+.progress-track {
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* PROGRESS FILL */
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #7965f5,
+        #a99aff,
+        #c4baff
+    );
+
+    box-shadow:
+        0 0 12px rgba(121, 101, 245, 0.55);
+
+    transition: width 0.7s ease;
+}
+
+/* COMPLETION SUMMARY */
+
+#completionSummary {
+    color: #aeb7d0;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 13px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 600px) {
+
+    .completion-overview {
+        padding: 19px;
+        margin: 20px 0;
+    }
+
+    .completion-header h2 {
+        font-size: 15px;
+    }
+
+    #completionPercent {
+        font-size: 26px;
+    }
+
+    .progress-track {
+        height: 9px;
+    }
 }

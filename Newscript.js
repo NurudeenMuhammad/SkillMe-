@@ -14,6 +14,13 @@ const taskTitle = document.getElementById("taskTitle");
 const taskDescription = document.getElementById("taskDescription");
 const taskPriority = document.getElementById("taskPriority");
 const taskStatus = document.getElementById("taskStatus");
+const taskDueDate = document.getElementById("taskDueDate");
+
+// Workspace completion elements
+const completionPercent = document.getElementById("completionPercent");
+const completionProgress = document.getElementById("completionProgress");
+const completionProgressBar = document.getElementById("completionProgressBar");
+const completionSummary = document.getElementById("completionSummary");
 
 const openTaskModalBtn = document.getElementById("openTaskModalBtn");
 const closeTaskModalBtn = document.getElementById("closeTaskModalBtn");
@@ -59,6 +66,27 @@ const OLD_STORAGE_KEY = "tasks";
 
 const API_URL =
     "https://jsonplaceholder.typicode.com/todos?_limit=5";
+/* WEEK 4 — TASK DEADLINE STATUS */
+
+function getDeadlineStatus(dueDate) {
+    if (!dueDate) return "";
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const deadline = new Date(`${dueDate}T00:00:00`);
+    deadline.setHours(0, 0, 0, 0);
+
+    if (deadline < today) {
+        return "overdue";
+    }
+
+    if (deadline.getTime() === today.getTime()) {
+        return "due-today";
+    }
+
+    return "upcoming";
+}
 
 
 /* 3. HELPER FUNCTIONS */
@@ -198,10 +226,23 @@ function createTaskCard(task) {
     const card = document.createElement("article");
 
     card.className = `task-card priority-${task.priority}`;
+  card.draggable = true;
+card.dataset.taskId = task.id;
     const safeTitle = escapeHTML(task.title);
     const safeDescription = escapeHTML(task.description);
     const safePriority = escapeHTML(task.priority);
     const safeDate = escapeHTML(task.createdAt);
+  const deadlineStatus = getDeadlineStatus(task.dueDate);
+
+let deadlineLabel = "";
+
+if (deadlineStatus === "overdue" && task.status !== "done") {
+    deadlineLabel = "Overdue";
+} else if (deadlineStatus === "due-today" && task.status !== "done") {
+    deadlineLabel = "Due Today";
+} else if (deadlineStatus === "upcoming" && task.status !== "done") {
+    deadlineLabel = `Due: ${escapeHTML(task.dueDate)}`;
+}
 
     let moveButton = "";
 
@@ -250,6 +291,11 @@ function createTaskCard(task) {
         <p class="task-description">
             ${safeDescription || "No description provided."}
         </p>
+        ${deadlineLabel ? `
+    <span class="deadline-badge deadline-${deadlineStatus}">
+        ${deadlineLabel}
+    </span>
+` : ""}
 
         <div class="task-card-footer">
 
@@ -325,6 +371,116 @@ function renderTasks() {
     updateEmptyStates();
 }
 
+/* WEEK 4 — DRAG AND DROP */
+
+let draggedTaskId = null;
+
+const kanbanColumns = document.querySelectorAll(".kanban-column");
+
+function clearDragHighlights() {
+    kanbanColumns.forEach(column => {
+        column.classList.remove("drag-over");
+    });
+}
+
+// Start dragging a task
+document.addEventListener("dragstart", event => {
+    const card = event.target.closest(".task-card");
+
+    if (!card) return;
+
+    // Keep buttons clickable rather than draggable.
+    if (event.target.closest("button")) {
+        event.preventDefault();
+        return;
+    }
+
+    draggedTaskId = card.dataset.taskId;
+
+    event.dataTransfer.setData(
+        "text/plain",
+        draggedTaskId
+    );
+
+    event.dataTransfer.effectAllowed = "move";
+
+    card.classList.add("dragging");
+});
+
+// Allow tasks to be dropped into columns
+kanbanColumns.forEach(column => {
+
+    column.addEventListener("dragover", event => {
+        event.preventDefault();
+
+        event.dataTransfer.dropEffect = "move";
+
+        column.classList.add("drag-over");
+    });
+
+    // Remove highlight when leaving a column
+    column.addEventListener("dragleave", event => {
+
+        if (!column.contains(event.relatedTarget)) {
+            column.classList.remove("drag-over");
+        }
+
+    });
+
+    // Handle the dropped task
+    column.addEventListener("drop", event => {
+
+        event.preventDefault();
+
+        const taskId = event.dataTransfer.getData("text/plain")
+            || draggedTaskId;
+
+        let newStatus = null;
+
+        if (column.contains(todoList)) {
+            newStatus = "todo";
+        } else if (column.contains(progressList)) {
+            newStatus = "progress";
+        } else if (column.contains(doneList)) {
+            newStatus = "done";
+        }
+
+        const task = tasks.find(
+            item => String(item.id) === String(taskId)
+        );
+
+        clearDragHighlights();
+
+        if (!task || !newStatus) return;
+
+        if (task.status === newStatus) return;
+
+        task.status = newStatus;
+
+        saveTasks();
+        renderTasks();
+
+        showToast("Task moved successfully.");
+
+        draggedTaskId = null;
+    });
+
+});
+
+// Clean up after dragging
+document.addEventListener("dragend", event => {
+
+    const card = event.target.closest(".task-card");
+
+    if (card) {
+        card.classList.remove("dragging");
+    }
+
+    clearDragHighlights();
+
+    draggedTaskId = null;
+});
+
 
 /* 8. EMPTY COLUMN MESSAGES */
 
@@ -386,8 +542,46 @@ function updateStatistics() {
     if (columnDoneCount) {
         columnDoneCount.textContent = doneTasks;
     }
+    updateCompletionProgress();
 }
 
+  
+
+
+/* WEEK 4 — WORKSPACE COMPLETION */
+
+function updateCompletionProgress() {
+
+    const total = tasks.length;
+
+    const completedTasks = tasks.filter(
+        task => task.status === "done"
+    ).length;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completedTasks / total) * 100);
+
+    if (completionPercent) {
+        completionPercent.textContent = `${percentage}%`;
+    }
+
+    if (completionProgressBar) {
+        completionProgressBar.style.width = `${percentage}%`;
+    }
+
+    if (completionProgress) {
+        completionProgress.setAttribute(
+            "aria-valuenow",
+            percentage
+        );
+    }
+
+    if (completionSummary) {
+        completionSummary.textContent =
+            `${completedTasks} of ${total} tasks completed`;
+    }
+}
 
 /* 10. ADD NEW TASK */
 
@@ -396,20 +590,21 @@ function addTask(event) {
 
     const title = taskTitle.value.trim();
     const description = taskDescription.value.trim();
-
+const dueDate = taskDueDate.value;
     if (!title) {
         showToast("Please enter a task title.");
         return;
     }
 
     const newTask = {
-        id: generateId(),
-        title: title,
-        description: description,
-        priority: taskPriority.value,
-        status: normalizeStatus(taskStatus.value),
-        createdAt: new Date().toLocaleDateString()
-    };
+    id: generateId(),
+    title: title,
+    description: description,
+    priority: taskPriority.value,
+    status: normalizeStatus(taskStatus.value),
+    dueDate: dueDate || null,
+    createdAt: new Date().toLocaleDateString()
+};
 
     tasks.unshift(newTask);
 
